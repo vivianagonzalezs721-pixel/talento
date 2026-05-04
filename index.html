@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talento Desperdiciado – Entregable Técnico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: #f4f4f4; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 24px 16px; }
+h1,h2,h3,.playfair { font-family: 'Playfair Display', serif; }
+
+.app { max-width: 420px; width: 100%; background: #fff; border: 0.5px solid #ddd; border-radius: 16px; overflow: hidden; min-height: 640px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+.screen { display: none; flex-direction: column; min-height: 640px; }
+.screen.active { display: flex; }
+
+.btn-primary { background: #BE0080; color: #fff; border: none; border-radius: 8px; padding: 13px 20px; font-size: 15px; font-weight: 500; cursor: pointer; width: 100%; font-family: 'DM Sans', sans-serif; }
+.btn-primary:hover { background: #8B005A; }
+.btn-secondary { background: transparent; color: #666; border: 0.5px solid #ddd; border-radius: 8px; padding: 10px 20px; font-size: 14px; cursor: pointer; width: 100%; font-family: 'DM Sans', sans-serif; }
+.btn-secondary:hover { background: #f9f9f9; }
+.btn-small { background: #BE0080; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+.tag { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 500; }
+.tag-mag   { background: #F5D6EC; color: #5C003C; }
+.tag-green { background: #EAF3DE; color: #3B6D11; }
+.tag-amber { background: #FAEEDA; color: #854F0B; }
+.tag-teal  { background: #E1F5EE; color: #0F6E56; }
+
+.progress-bar { background: #f0f0f0; border-radius: 99px; height: 6px; overflow: hidden; }
+.progress-fill { background: #BE0080; height: 100%; border-radius: 99px; transition: width 0.4s; }
+
+.nav-bottom { display: flex; border-top: 0.5px solid #eee; }
+.nav-item { flex: 1; padding: 10px 4px; text-align: center; cursor: pointer; font-size: 11px; color: #888; border: none; background: none; font-family: 'DM Sans', sans-serif; }
+.nav-item.active { color: #8B005A; }
+.nav-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+
+.module-card { background: #f9f9f9; border-radius: 8px; padding: 14px; margin-bottom: 10px; cursor: pointer; border: 0.5px solid #eee; }
+.module-card:hover { border-color: #D966AA; }
+.module-card.locked { opacity: 0.5; cursor: default; }
+.module-card.completed { border-color: #5DCAA5; }
+
+input, select { outline: none; }
+input:focus, select:focus { border-color: #BE0080 !important; }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- SPLASH -->
+  <div class="screen active" id="screen-splash">
+    <div style="background:#8B005A;padding:48px 28px 36px;text-align:center;flex-shrink:0;">
+      <div style="width:64px;height:64px;background:#BE0080;border-radius:16px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="#FDF0F8"/><path d="M2 17l10 5 10-5" stroke="#FDF0F8" stroke-width="1.5" stroke-linecap="round"/><path d="M2 12l10 5 10-5" stroke="#F5D6EC" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <h1 style="color:#fff;font-size:24px;margin-bottom:6px;">Talento Desperdiciado</h1>
+      <p style="color:#F5D6EC;font-size:14px;line-height:1.5;font-family:'DM Sans',sans-serif;">Programa de emprendimiento digital<br>para estudiantes de secundaria</p>
+    </div>
+    <div style="padding:28px 24px;flex:1;display:flex;flex-direction:column;gap:12px;">
+      <div style="background:#f9f9f9;border-radius:8px;padding:14px;display:flex;gap:12px;align-items:center;">
+        <div style="width:36px;height:36px;background:#F5D6EC;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">📱</div>
+        <div><p style="font-size:13px;font-weight:500;">100% digital</p><p style="font-size:12px;color:#888;">Aprende con herramientas gratuitas</p></div>
+      </div>
+      <div style="background:#f9f9f9;border-radius:8px;padding:14px;display:flex;gap:12px;align-items:center;">
+        <div style="width:36px;height:36px;background:#E1F5EE;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">💡</div>
+        <div><p style="font-size:13px;font-weight:500;">Crea tu emprendimiento</p><p style="font-size:12px;color:#888;">De la idea a las primeras ventas</p></div>
+      </div>
+      <div style="background:#f9f9f9;border-radius:8px;padding:14px;display:flex;gap:12px;align-items:center;">
+        <div style="width:36px;height:36px;background:#FAEEDA;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">🎓</div>
+        <div><p style="font-size:13px;font-weight:500;">Grados 9°, 10° y 11°</p><p style="font-size:12px;color:#888;">Colegios distritales de Bogotá</p></div>
+      </div>
+      <div style="flex:1;"></div>
+      <button class="btn-primary" onclick="go('screen-login')">Comenzar ahora</button>
+      <button class="btn-secondary" onclick="go('screen-login')">Ya tengo una cuenta</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="screen" id="screen-login">
+    <div style="padding:28px 24px 16px;border-bottom:0.5px solid #eee;">
+      <button onclick="go('screen-splash')" style="background:none;border:none;cursor:pointer;color:#888;font-size:13px;padding:0;margin-bottom:20px;font-family:'DM Sans',sans-serif;">← Volver</button>
+      <h2 style="font-size:22px;margin-bottom:4px;">Bienvenido/a</h2>
+      <p style="font-size:14px;color:#888;">Ingresa tus datos del colegio</p>
+    </div>
+    <div style="padding:24px;flex:1;display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <label style="font-size:12px;color:#888;display:block;margin-bottom:6px;">Nombre completo</label>
+        <input type="text" placeholder="Ej: Laura Camila Torres" id="inp-nombre" style="width:100%;padding:10px 12px;border:0.5px solid #ddd;border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;">
+      </div>
+      <div>
+        <label style="font-size:12px;color:#888;display:block;margin-bottom:6px;">Colegio</label>
+        <select id="inp-colegio" style="width:100%;padding:10px 12px;border:0.5px solid #ddd;border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;">
+          <option value="">Selecciona tu colegio</option>
+          <option>IED El Porvenir – Bosa</option>
+          <option>IED Colegio Mayor de Bosa</option>
+          <option>IED Naciones Unidas – Kennedy</option>
+          <option>IED La Paz – Engativá</option>
+          <option>IED Ciudadela Educativa – Suba</option>
+          <option>IED Manuela Beltrán – Ciudad Bolívar</option>
+          <option>Otro colegio distrital</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px;color:#888;display:block;margin-bottom:6px;">Grado</label>
+        <div style="display:flex;gap:8px;">
+          <label style="flex:1;text-align:center;padding:10px;border:0.5px solid #ddd;border-radius:8px;cursor:pointer;font-size:14px;" id="g9"  onclick="selectGrado('9°')">9°</label>
+          <label style="flex:1;text-align:center;padding:10px;border:0.5px solid #ddd;border-radius:8px;cursor:pointer;font-size:14px;" id="g10" onclick="selectGrado('10°')">10°</label>
+          <label style="flex:1;text-align:center;padding:10px;border:0.5px solid #ddd;border-radius:8px;cursor:pointer;font-size:14px;" id="g11" onclick="selectGrado('11°')">11°</label>
+        </div>
+      </div>
+      <div style="flex:1;"></div>
+      <button class="btn-primary" onclick="doLogin()">Ingresar al programa</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen" id="screen-home">
+    <div style="padding:20px 20px 12px;border-bottom:0.5px solid #eee;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div>
+          <p style="font-size:12px;color:#888;">Hola,</p>
+          <h2 style="font-size:20px;" id="display-nombre">Laura</h2>
+        </div>
+        <div style="width:38px;height:38px;background:#F5D6EC;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:#5C003C;" id="avatar-initials">LC</div>
+      </div>
+      <div style="background:#f9f9f9;border-radius:8px;padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:12px;color:#888;">Progreso general</span>
+          <span style="font-size:12px;font-weight:500;color:#8B005A;">33%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:33%;"></div></div>
+        <p style="font-size:11px;color:#888;margin-top:6px;">Semana 4 de 12 · Módulo: Branding</p>
+      </div>
+    </div>
+    <div style="padding:16px 20px;flex:1;overflow-y:auto;">
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Próxima sesión</p>
+      <div style="background:#FDF0F8;border-radius:8px;padding:14px;margin-bottom:16px;cursor:pointer;border:0.5px solid #D966AA;" onclick="go('screen-modulo')">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <span class="tag tag-mag" style="margin-bottom:8px;display:inline-block;">Semana 4</span>
+            <p class="playfair" style="font-size:15px;font-weight:500;color:#5C003C;">Tu marca personal digital</p>
+            <p style="font-size:12px;color:#8B005A;margin-top:4px;">Branding · 2 horas · Canva + Instagram</p>
+          </div>
+          <div style="font-size:22px;">🎨</div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn-small" onclick="event.stopPropagation();go('screen-modulo')">Ir a la clase →</button>
+        </div>
+      </div>
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Tu emprendimiento</p>
+      <div style="background:#f9f9f9;border-radius:8px;padding:14px;margin-bottom:16px;cursor:pointer;" onclick="go('screen-proyecto')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><p style="font-size:14px;font-weight:500;">Mi proyecto</p><p style="font-size:12px;color:#888;">Nombre de marca, idea de negocio</p></div>
+          <span style="font-size:20px;color:#888;">→</span>
+        </div>
+      </div>
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Estadísticas del programa</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+        <div style="background:#f9f9f9;border-radius:8px;padding:12px;"><p style="font-size:22px;font-weight:500;color:#8B005A;font-family:'Playfair Display',serif;">3</p><p style="font-size:11px;color:#888;">Módulos completados</p></div>
+        <div style="background:#f9f9f9;border-radius:8px;padding:12px;"><p style="font-size:22px;font-weight:500;color:#0F6E56;font-family:'Playfair Display',serif;">6h</p><p style="font-size:11px;color:#888;">Horas de aprendizaje</p></div>
+        <div style="background:#f9f9f9;border-radius:8px;padding:12px;"><p style="font-size:22px;font-weight:500;color:#854F0B;font-family:'Playfair Display',serif;">1</p><p style="font-size:11px;color:#888;">Idea de negocio</p></div>
+        <div style="background:#f9f9f9;border-radius:8px;padding:12px;"><p style="font-size:22px;font-weight:500;color:#BE0080;font-family:'Playfair Display',serif;">12</p><p style="font-size:11px;color:#888;">Semanas del programa</p></div>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <button class="nav-item active" onclick="go('screen-home')"><span class="nav-icon">🏠</span>Inicio</button>
+      <button class="nav-item" onclick="go('screen-curriculum')"><span class="nav-icon">📚</span>Módulos</button>
+      <button class="nav-item" onclick="go('screen-proyecto')"><span class="nav-icon">💼</span>Proyecto</button>
+      <button class="nav-item" onclick="go('screen-logros')"><span class="nav-icon">🏅</span>Logros</button>
+    </div>
+  </div>
+
+  <!-- CURRICULUM -->
+  <div class="screen" id="screen-curriculum">
+    <div style="padding:20px 20px 12px;border-bottom:0.5px solid #eee;">
+      <h2 style="font-size:20px;">Plan de estudios</h2>
+      <p style="font-size:13px;color:#888;">12 semanas · 24 horas totales</p>
+    </div>
+    <div style="padding:16px 20px;flex:1;overflow-y:auto;">
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Unidad 1 · Fundamentos</p>
+      <div class="module-card completed" onclick="go('screen-modulo')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="tag tag-teal" style="margin-bottom:4px;display:inline-block;">Sem 1</span><p class="playfair" style="font-size:14px;font-weight:500;">¿Qué es emprender digitalmente?</p><p style="font-size:12px;color:#888;">Mentalidad emprendedora · Canva</p></div>
+          <span style="font-size:18px;">✅</span>
+        </div>
+      </div>
+      <div class="module-card completed" onclick="go('screen-modulo')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="tag tag-teal" style="margin-bottom:4px;display:inline-block;">Sem 2</span><p class="playfair" style="font-size:14px;font-weight:500;">Herramientas digitales gratuitas</p><p style="font-size:12px;color:#888;">Canva, Photopea, CapCut</p></div>
+          <span style="font-size:18px;">✅</span>
+        </div>
+      </div>
+      <div class="module-card completed" onclick="go('screen-modulo')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="tag tag-teal" style="margin-bottom:4px;display:inline-block;">Sem 3</span><p class="playfair" style="font-size:14px;font-weight:500;">Idea de negocio y validación</p><p style="font-size:12px;color:#888;">Design Thinking · Modelo Canvas</p></div>
+          <span style="font-size:18px;">✅</span>
+        </div>
+      </div>
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 10px;">Unidad 2 · Branding y contenido</p>
+      <div class="module-card" style="border-color:#D966AA;background:#FDF0F8;" onclick="go('screen-modulo')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="tag tag-mag" style="margin-bottom:4px;display:inline-block;">Sem 4 · Actual</span><p class="playfair" style="font-size:14px;font-weight:500;color:#5C003C;">Tu marca personal digital</p><p style="font-size:12px;color:#8B005A;">Branding · Logo · Paleta de colores</p></div>
+          <span style="font-size:18px;">🎨</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="tag" style="background:#f0f0f0;color:#888;margin-bottom:4px;display:inline-block;">Sem 5</span><p class="playfair" style="font-size:14px;font-weight:500;">Fotografía y video para redes</p><p style="font-size:12px;color:#888;">CapCut · Reels · TikTok</p></div>
+          <span style="font-size:18px;">🔒</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="tag" style="background:#f0f0f0;color:#888;margin-bottom:4px;display:inline-block;">Sem 6</span><p class="playfair" style="font-size:14px;font-weight:500;">Copywriting y storytelling</p><p style="font-size:12px;color:#888;">Textos que venden · Narrativa</p></div>
+          <span style="font-size:18px;">🔒</span>
+        </div>
+      </div>
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 10px;">Unidad 3 · Marketing y ventas</p>
+      <div class="module-card locked">
+        <div><span class="tag" style="background:#f0f0f0;color:#888;margin-bottom:4px;display:inline-block;">Sem 7–9</span><p class="playfair" style="font-size:14px;font-weight:500;">Instagram, TikTok y Facebook Ads</p><p style="font-size:12px;color:#888;">Publicidad digital · Audiencias</p></div>
+      </div>
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 10px;">Unidad 4 · Lanzamiento</p>
+      <div class="module-card locked">
+        <div><span class="tag" style="background:#f0f0f0;color:#888;margin-bottom:4px;display:inline-block;">Sem 10–12</span><p class="playfair" style="font-size:14px;font-weight:500;">Lanza tu emprendimiento real</p><p style="font-size:12px;color:#888;">Landing page · Primera venta · Demo Day</p></div>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <button class="nav-item" onclick="go('screen-home')"><span class="nav-icon">🏠</span>Inicio</button>
+      <button class="nav-item active"><span class="nav-icon">📚</span>Módulos</button>
+      <button class="nav-item" onclick="go('screen-proyecto')"><span class="nav-icon">💼</span>Proyecto</button>
+      <button class="nav-item" onclick="go('screen-logros')"><span class="nav-icon">🏅</span>Logros</button>
+    </div>
+  </div>
+
+  <!-- MÓDULO -->
+  <div class="screen" id="screen-modulo">
+    <div style="padding:16px 20px;border-bottom:0.5px solid #eee;display:flex;align-items:center;gap:12px;">
+      <button onclick="go('screen-curriculum')" style="background:none;border:none;cursor:pointer;color:#888;font-size:20px;line-height:1;">←</button>
+      <div><span class="tag tag-mag">Semana 4</span><h2 style="font-size:17px;margin-top:4px;">Tu marca personal digital</h2></div>
+    </div>
+    <div style="padding:16px 20px;flex:1;overflow-y:auto;">
+      <div style="background:#FDF0F8;border-radius:8px;padding:14px;margin-bottom:16px;border:0.5px solid #D966AA;">
+        <p style="font-size:13px;font-weight:500;color:#5C003C;margin-bottom:4px;">Objetivo de esta sesión</p>
+        <p style="font-size:13px;color:#8B005A;line-height:1.5;">Crear la identidad visual de tu emprendimiento: nombre, logo, paleta de colores y tono de comunicación.</p>
+      </div>
+      <p style="font-size:14px;font-weight:500;margin-bottom:10px;">Actividades de hoy</p>
+      <div style="background:#f9f9f9;border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;border:0.5px solid #eee;" onclick="toggleAct('act1-body')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;gap:10px;align-items:center;"><span style="font-size:18px;">✅</span><p class="playfair" style="font-size:14px;font-weight:500;">1. Define el nombre de tu marca</p></div>
+          <span style="color:#888;font-size:12px;">Ver</span>
+        </div>
+        <div id="act1-body" style="display:none;margin-top:10px;font-size:13px;color:#888;line-height:1.6;">Escribe 5 posibles nombres para tu emprendimiento. Deben ser cortos, memorables y relacionados con tu idea de negocio.</div>
+      </div>
+      <div style="background:#f9f9f9;border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;border:0.5px solid #eee;" onclick="toggleAct('act2-body')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;gap:10px;align-items:center;"><span style="font-size:18px;">🎯</span><p class="playfair" style="font-size:14px;font-weight:500;">2. Crea tu logo en Canva</p></div>
+          <span style="color:#888;font-size:12px;">Ver</span>
+        </div>
+        <div id="act2-body" style="display:none;margin-top:10px;font-size:13px;color:#888;line-height:1.6;">Abre Canva (gratis en canva.com), busca la plantilla "Logo" y diseña tu primera versión. Descárgala en PNG.</div>
+      </div>
+      <div style="background:#f9f9f9;border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;border:0.5px solid #eee;" onclick="toggleAct('act3-body')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;gap:10px;align-items:center;"><span style="font-size:18px;">🎨</span><p class="playfair" style="font-size:14px;font-weight:500;">3. Define tu paleta de colores</p></div>
+          <span style="color:#888;font-size:12px;">Ver</span>
+        </div>
+        <div id="act3-body" style="display:none;margin-top:10px;font-size:13px;color:#888;line-height:1.6;">Elige 2-3 colores que representen tu marca. Usa coolors.co para generar combinaciones armónicas.</div>
+      </div>
+      <p style="font-size:14px;font-weight:500;margin:14px 0 8px;">Herramientas de esta semana</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <span class="tag tag-teal" style="padding:6px 12px;">Canva (gratis)</span>
+        <span class="tag tag-amber" style="padding:6px 12px;">Coolors.co</span>
+        <span class="tag tag-mag" style="padding:6px 12px;">Instagram</span>
+      </div>
+      <button class="btn-primary" onclick="go('screen-proyecto')">Guardar avance y ver mi proyecto →</button>
+    </div>
+  </div>
+
+  <!-- PROYECTO -->
+  <div class="screen" id="screen-proyecto">
+    <div style="padding:20px 20px 12px;border-bottom:0.5px solid #eee;">
+      <h2 style="font-size:20px;">Mi emprendimiento</h2>
+      <p style="font-size:13px;color:#888;">Construye tu proyecto aquí</p>
+    </div>
+    <div style="padding:16px 20px;flex:1;overflow-y:auto;">
+      <div style="background:#f9f9f9;border-radius:8px;padding:14px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <p style="font-size:14px;font-weight:500;">Ficha de mi proyecto</p>
+          <span class="tag tag-amber">En construcción</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div><label style="font-size:11px;color:#888;">Nombre de mi marca</label><input type="text" placeholder="Ej: CreaSoul Studio" style="width:100%;padding:8px 10px;border:0.5px solid #ddd;border-radius:6px;font-size:13px;margin-top:4px;font-family:'DM Sans',sans-serif;"></div>
+          <div><label style="font-size:11px;color:#888;">¿Qué vendo o ofrezco?</label><input type="text" placeholder="Ej: Diseño de logos para pequeños negocios" style="width:100%;padding:8px 10px;border:0.5px solid #ddd;border-radius:6px;font-size:13px;margin-top:4px;font-family:'DM Sans',sans-serif;"></div>
+          <div><label style="font-size:11px;color:#888;">¿A quién va dirigido?</label><input type="text" placeholder="Ej: Emprendedores del barrio" style="width:100%;padding:8px 10px;border:0.5px solid #ddd;border-radius:6px;font-size:13px;margin-top:4px;font-family:'DM Sans',sans-serif;"></div>
+        </div>
+      </div>
+      <p style="font-size:14px;font-weight:500;margin-bottom:10px;">Checklist del emprendedor</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
+        <div onclick="toggleCheck(this)" style="background:#f9f9f9;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;border:0.5px solid #5DCAA5;"><span style="font-size:16px;">✅</span><span style="font-size:13px;">Tengo mi idea de negocio</span></div>
+        <div onclick="toggleCheck(this)" style="background:#f9f9f9;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;border:0.5px solid #5DCAA5;"><span style="font-size:16px;">✅</span><span style="font-size:13px;">Identifiqué mi cliente ideal</span></div>
+        <div onclick="toggleCheck(this)" style="background:#f9f9f9;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;border:0.5px solid #5DCAA5;"><span style="font-size:16px;">✅</span><span style="font-size:13px;">Nombré mi marca</span></div>
+        <div onclick="toggleCheck(this)" style="background:#f9f9f9;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;border:0.5px solid #eee;"><span style="font-size:16px;">⬜</span><span style="font-size:13px;color:#888;">Creé mi logo en Canva</span></div>
+        <div onclick="toggleCheck(this)" style="background:#f9f9f9;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;border:0.5px solid #eee;"><span style="font-size:16px;">⬜</span><span style="font-size:13px;color:#888;">Tengo perfil en Instagram/TikTok</span></div>
+        <div onclick="toggleCheck(this)" style="background:#f9f9f9;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;border:0.5px solid #eee;"><span style="font-size:16px;">⬜</span><span style="font-size:13px;color:#888;">Publiqué mi primer contenido</span></div>
+        <div onclick="toggleCheck(this)" style="background:#f9f9f9;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;border:0.5px solid #eee;"><span style="font-size:16px;">⬜</span><span style="font-size:13px;color:#888;">Conseguí mi primer cliente</span></div>
+        <div onclick="toggleCheck(this)" style="background:#f9f9f9;border-radius:8px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;border:0.5px solid #eee;"><span style="font-size:16px;">⬜</span><span style="font-size:13px;color:#888;">Generé mi primera venta o ingreso</span></div>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <button class="nav-item" onclick="go('screen-home')"><span class="nav-icon">🏠</span>Inicio</button>
+      <button class="nav-item" onclick="go('screen-curriculum')"><span class="nav-icon">📚</span>Módulos</button>
+      <button class="nav-item active"><span class="nav-icon">💼</span>Proyecto</button>
+      <button class="nav-item" onclick="go('screen-logros')"><span class="nav-icon">🏅</span>Logros</button>
+    </div>
+  </div>
+
+  <!-- LOGROS -->
+  <div class="screen" id="screen-logros">
+    <div style="padding:20px 20px 12px;border-bottom:0.5px solid #eee;">
+      <h2 style="font-size:20px;">Mis logros</h2>
+      <p style="font-size:13px;color:#888;">Tu trayectoria en el programa</p>
+    </div>
+    <div style="padding:16px 20px;flex:1;overflow-y:auto;">
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Obtenidos</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+        <div style="background:#FDF0F8;border-radius:8px;padding:14px;text-align:center;border:0.5px solid #D966AA;"><div style="font-size:28px;margin-bottom:6px;">🚀</div><p class="playfair" style="font-size:13px;font-weight:500;color:#5C003C;">Emprendedor nato</p><p style="font-size:11px;color:#8B005A;">Completaste la Semana 1</p></div>
+        <div style="background:#E1F5EE;border-radius:8px;padding:14px;text-align:center;"><div style="font-size:28px;margin-bottom:6px;">🛠️</div><p class="playfair" style="font-size:13px;font-weight:500;color:#085041;">Maker digital</p><p style="font-size:11px;color:#0F6E56;">Usaste Canva y Photopea</p></div>
+        <div style="background:#FAEEDA;border-radius:8px;padding:14px;text-align:center;"><div style="font-size:28px;margin-bottom:6px;">💡</div><p class="playfair" style="font-size:13px;font-weight:500;color:#412402;">Ideador</p><p style="font-size:11px;color:#854F0B;">Validaste tu idea de negocio</p></div>
+        <div style="background:#f9f9f9;border-radius:8px;padding:14px;text-align:center;opacity:0.45;"><div style="font-size:28px;margin-bottom:6px;">🎨</div><p class="playfair" style="font-size:13px;font-weight:500;">Brand creator</p><p style="font-size:11px;color:#888;">Crea tu logo para desbloquearlo</p></div>
+      </div>
+      <p style="font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Por desbloquear</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:#f9f9f9;border-radius:8px;padding:12px;display:flex;gap:12px;align-items:center;opacity:0.5;"><span style="font-size:22px;">📸</span><div><p class="playfair" style="font-size:13px;font-weight:500;">Creador de contenido</p><p style="font-size:11px;color:#888;">Publica tu primer Reel o TikTok</p></div></div>
+        <div style="background:#f9f9f9;border-radius:8px;padding:12px;display:flex;gap:12px;align-items:center;opacity:0.5;"><span style="font-size:22px;">💰</span><div><p class="playfair" style="font-size:13px;font-weight:500;">Primera venta</p><p style="font-size:11px;color:#888;">Genera tu primer ingreso</p></div></div>
+        <div style="background:#f9f9f9;border-radius:8px;padding:12px;display:flex;gap:12px;align-items:center;opacity:0.5;"><span style="font-size:22px;">🏆</span><div><p class="playfair" style="font-size:13px;font-weight:500;">Demo Day</p><p style="font-size:11px;color:#888;">Presenta tu proyecto en el evento final</p></div></div>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <button class="nav-item" onclick="go('screen-home')"><span class="nav-icon">🏠</span>Inicio</button>
+      <button class="nav-item" onclick="go('screen-curriculum')"><span class="nav-icon">📚</span>Módulos</button>
+      <button class="nav-item" onclick="go('screen-proyecto')"><span class="nav-icon">💼</span>Proyecto</button>
+      <button class="nav-item active"><span class="nav-icon">🏅</span>Logros</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let gradoSel = '';
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function selectGrado(g) {
+  gradoSel = g;
+  ['g9','g10','g11'].forEach(id => {
+    const el = document.getElementById(id);
+    el.style.background = '#fff';
+    el.style.borderColor = '#ddd';
+    el.style.color = '#333';
+  });
+  const map = {'9°':'g9','10°':'g10','11°':'g11'};
+  const sel = document.getElementById(map[g]);
+  if(sel){ sel.style.background='#FDF0F8'; sel.style.borderColor='#BE0080'; sel.style.color='#5C003C'; }
+}
+function doLogin() {
+  const nombre = document.getElementById('inp-nombre').value.trim() || 'Estudiante';
+  const words = nombre.split(' ');
+  const initials = (words[0]?.[0]||'') + (words[1]?.[0]||words[0]?.[1]||'');
+  document.getElementById('display-nombre').textContent = words[0];
+  document.getElementById('avatar-initials').textContent = initials.toUpperCase();
+  go('screen-home');
+}
+function toggleAct(bodyId) {
+  const body = document.getElementById(bodyId);
+  body.style.display = body.style.display === 'none' ? 'block' : 'none';
+}
+function toggleCheck(el) {
+  const icon = el.querySelector('span:first-child');
+  const label = el.querySelector('span:last-child');
+  if(icon.textContent === '⬜') {
+    icon.textContent = '✅';
+    el.style.borderColor = '#5DCAA5';
+    label.style.color = '#333';
+  } else {
+    icon.textContent = '⬜';
+    el.style.borderColor = '#eee';
+    label.style.color = '#888';
+  }
+}
+</script>
+</body>
+</html>
